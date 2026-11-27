@@ -1,0 +1,1193 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemuda Tersesat — Ruang Pulang, Ceramah Islam & Short Video</title>
+  <meta name="description" content="Katalog ceramah Islam, short video, kajian hijrah, dan ruang tanya jawab hangat untuk anak muda yang sedang mencari arah pulang.">
+  
+  <!-- Kebijakan Keamanan Konten (CSP) Ketat untuk Hosting Statis -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://placehold.co data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Tipografi Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-maroon: #3E0000;
+      --accent-red: #F80000;
+      --text-warm: #F5F0EB;
+      --text-white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-black);
+      color: var(--text-warm);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Proporsi Palet Warna: 50% Hitam (#000000), 30% Merah Maroon (#3E0000), 10% Merah (#F80000), 10% Terang Netral (#F5F0EB/#FFFFFF) */
+    .surface-black {
+      background-color: #000000;
+    }
+
+    .surface-maroon {
+      background-color: #3E0000;
+    }
+
+    .surface-maroon-card {
+      background: linear-gradient(155deg, #3E0000 0%, #1C0000 100%);
+      border: 1px solid rgba(245, 240, 235, 0.12);
+    }
+
+    .surface-maroon-card:hover {
+      border-color: #F80000;
+      transform: translateY(-3px);
+    }
+
+    .accent-crimson {
+      background-color: #F80000;
+      color: #FFFFFF;
+    }
+
+    .accent-crimson:hover {
+      background-color: #D40000;
+    }
+
+    .hero-ambient {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(248, 0, 0, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 20% 75%, rgba(62, 0, 0, 0.85) 0%, #000000 68%);
+    }
+
+    .about-ambient {
+      background: linear-gradient(180deg, #000000 0%, #3E0000 50%, #000000 100%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3E0000;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F80000;
+    }
+
+    /* Animasi Drawer & Modal */
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-closed {
+      transform: translateX(100%);
+    }
+    .drawer-open {
+      transform: translateX(0);
+    }
+
+    @keyframes pulseEqualizer {
+      0%, 100% { height: 24%; }
+      50% { height: 92%; }
+    }
+    .eq-bar {
+      animation: pulseEqualizer 1.1s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.45s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.35s; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#F80000] selection:text-white">
+
+  <!-- ==================== 1. HEADER NAVIGASI RESPONSIF ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#000000]/95 backdrop-blur-md border-b border-[#3E0000]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#beranda" class="flex items-center gap-3 min-h-[44px] focus:outline-none group">
+          <div class="w-11 h-11 rounded-2xl bg-[#3E0000] border border-[#F80000]/60 flex items-center justify-center shadow-lg group-hover:bg-[#F80000] transition-colors">
+            <!-- Ikon Kompas & Lentera SVG -->
+            <svg class="w-6 h-6 text-[#F5F0EB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.25"></polygon>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-lg sm:text-xl font-bold tracking-tight text-white">Pemuda <span class="text-[#F80000]">Tersesat</span></span>
+            <span class="block text-[11px] uppercase tracking-widest text-[#F5F0EB]/70">Ruang Pulang & Kajian</span>
+          </div>
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav class="hidden md:flex items-center gap-2" aria-label="Navigasi Utama">
+          <a href="#beranda" class="px-4 py-2.5 rounded-xl text-sm font-medium text-[#F5F0EB] hover:bg-[#3E0000] hover:text-white transition-colors min-h-[44px] flex items-center">Beranda</a>
+          <a href="#tentang" class="px-4 py-2.5 rounded-xl text-sm font-medium text-[#F5F0EB] hover:bg-[#3E0000] hover:text-white transition-colors min-h-[44px] flex items-center">Tentang Kami</a>
+          <a href="#katalog" class="px-4 py-2.5 rounded-xl text-sm font-medium text-[#F5F0EB] hover:bg-[#3E0000] hover:text-white transition-colors min-h-[44px] flex items-center">Katalog Ceramah</a>
+        </nav>
+
+        <!-- Tombol Aksi Header -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button type="button" id="openDrawerBtn" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3E0000] hover:bg-[#F80000] text-white text-sm font-semibold border border-[#F80000]/40 transition-all min-h-[44px] shadow-md cursor-pointer" aria-label="Buka Daftar Pilihan Kajian">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+            </svg>
+            <span class="hidden sm:inline">Daftar Pilihan</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-full bg-[#F80000] text-white text-xs font-bold border border-black/30">0</span>
+          </button>
+
+          <!-- Tombol Hamburger Mobile (>= 44px touch target) -->
+          <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#3E0000]/80 border border-[#F5F0EB]/15 text-[#F5F0EB] hover:bg-[#F80000] hover:text-white transition-colors cursor-pointer" aria-expanded="false" aria-controls="mobileNavMenu" aria-label="Buka Menu Navigasi">
+            <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile Dropdown -->
+      <div id="mobileNavMenu" class="hidden md:hidden pb-4 pt-2 border-t border-[#3E0000] space-y-1.5">
+        <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-[#F5F0EB] hover:bg-[#3E0000] min-h-[44px]">Beranda</a>
+        <a href="#tentang" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-[#F5F0EB] hover:bg-[#3E0000] min-h-[44px]">Tentang Kami</a>
+        <a href="#katalog" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-[#F5F0EB] hover:bg-[#3E0000] min-h-[44px]">Katalog Ceramah & Short Video</a>
+        <button type="button" id="mobileQuickRequestBtn" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold bg-[#F80000] text-white min-h-[44px] cursor-pointer">Kirim Pertanyaan / Request Kajian</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ELEGAN ==================== -->
+    <section id="beranda" class="hero-ambient relative py-16 sm:py-24 lg:py-28 border-b border-[#3E0000]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Kolom Narasi Utama -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#3E0000] border border-[#F80000]/50 text-xs sm:text-sm font-medium text-[#F5F0EB]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F80000] animate-ping"></span>
+              <span>Kajian Hangat Tanpa Menghakimi • Untuk Pencari Arah Pulang</span>
+            </div>
+
+            <h1 class="font-serif-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+              Tersesat Bukan Akhir Cerita, Melainkan <span class="text-[#F80000] italic">Awal Pencarian Jalan Pulang.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#F5F0EB]/85 leading-relaxed max-w-2xl">
+              Kumpulan ceramah Islam mendalam, potongan short video pengingat harian, dan ruang diskusi terbuka bagi anak muda yang sedang lelah, ragu, atau ingin memulai langkah hijrah dengan tenang.
+            </p>
+
+            <!-- Tombol CTA -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a href="#katalog" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl accent-crimson font-bold text-base shadow-lg shadow-[#F80000]/25 transition-all min-h-[52px]">
+                <span>Jelajahi Katalog</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+              </a>
+
+              <button type="button" id="heroRequestBtn" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#3E0000] hover:bg-[#520000] text-[#F5F0EB] border border-[#F5F0EB]/20 font-semibold text-base transition-all min-h-[52px] cursor-pointer">
+                <svg class="w-5 h-5 text-[#F80000]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                </svg>
+                <span>Kirim Pertanyaan / Request Kajian</span>
+              </button>
+            </div>
+
+            <!-- Statistik Singkat Kajian -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-[#3E0000]">
+              <div class="p-3 sm:p-4 rounded-2xl bg-[#000000]/70 border border-[#3E0000]">
+                <p class="text-2xl sm:text-3xl font-bold text-white">140<span class="text-[#F80000]">+</span></p>
+                <p class="text-xs sm:text-sm text-[#F5F0EB]/75 mt-1">Arsip Kajian & Video</p>
+              </div>
+              <div class="p-3 sm:p-4 rounded-2xl bg-[#000000]/70 border border-[#3E0000]">
+                <p class="text-2xl sm:text-3xl font-bold text-white">48<span class="text-[#F80000]">K</span></p>
+                <p class="text-xs sm:text-sm text-[#F5F0EB]/75 mt-1">Sahabat Viewers</p>
+              </div>
+              <div class="p-3 sm:p-4 rounded-2xl bg-[#000000]/70 border border-[#3E0000]">
+                <p class="text-2xl sm:text-3xl font-bold text-white">100<span class="text-[#F80000]">%</span></p>
+                <p class="text-xs sm:text-sm text-[#F5F0EB]/75 mt-1">Inklusif & Santun</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Sorotan Kajian Unggulan -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl surface-maroon-card p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3.5 py-1.5 rounded-full bg-[#F80000] text-white text-xs font-bold uppercase tracking-wider">Episode Sorotan</span>
+                <span class="text-xs font-medium text-[#F5F0EB]/80 bg-black/50 px-3 py-1.5 rounded-full border border-white/10">Durasi 48:15</span>
+              </div>
+
+              <!-- Visual Player Preview -->
+              <div class="relative rounded-2xl overflow-hidden bg-black border border-[#F5F0EB]/15 mb-6 aspect-video flex items-center justify-center">
+                <img src="https://placehold.co/800x450/1a0000/F5F0EB?text=Kajian+Malam:+Pulang+Sebelum+Petang" alt="Sampul Kajian Unggulan Pemuda Tersesat" class="w-full h-full object-cover opacity-70" onerror="this.style.display='none'">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <button type="button" data-featured-id="KTJ-001" class="featured-preview-trigger relative z-10 w-16 h-16 rounded-full bg-[#F80000] hover:scale-105 text-white flex items-center justify-center shadow-xl shadow-[#F80000]/40 transition-transform cursor-pointer" aria-label="Putar Pratinjau Episode Sorotan">
+                  <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <h2 class="font-serif-display text-xl sm:text-2xl font-bold text-white mb-2">
+                "Ketika Doa Terasa Lama Dijawab, Apakah Allah Sedang Menjauh?"
+              </h2>
+              <p class="text-sm text-[#F5F0EB]/80 leading-relaxed mb-5">
+                Bersama <strong class="text-white">Ustadz Hanan Al-Faruq</strong> — Membahas seni bersabar dalam ketidakpastian hidup, merawat prasangka baik kepada Sang Pencipta, dan menata ulang harapan.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" data-featured-id="KTJ-001" class="featured-preview-trigger flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-black hover:bg-black/80 text-white text-sm font-semibold border border-[#F5F0EB]/20 transition-colors cursor-pointer">
+                  Baca Ringkasan & Putar
+                </button>
+                <button type="button" data-featured-add="KTJ-001" class="featured-add-trigger min-h-[44px] px-4 py-2.5 rounded-xl accent-crimson text-sm font-semibold transition-colors cursor-pointer">
+                  + Simpan Kajian
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TENTANG PEMUDA TERSESAT ==================== -->
+    <section id="tentang" class="about-ambient py-16 sm:py-24 border-b border-[#3E0000]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#F80000]">Tentang Pemuda Tersesat</span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-white leading-snug">
+              Bukan Tempat Menghakimi Masa Lalu, Tapi Teman Bertumbuh Menuju Cahaya.
+            </h2>
+            <p class="text-[#F5F0EB]/85 leading-relaxed text-base">
+              <strong class="text-white">Pemuda Tersesat</strong> lahir dari kegelisahan generasi muda yang sering merasa canggung saat ingin belajar agama. Banyak pertanyaan jujur yang kerap dipendam karena takut dianggap kurang iman.
+            </p>
+            <p class="text-[#F5F0EB]/85 leading-relaxed text-base">
+              Di sini, setiap pertanyaan disambut dengan pelukan hangat ilmu. Kami merangkum ceramah panjang menjadi poin-poin praktis serta menghadirkan <em>short video</em> reflektif berdurasi singkat untuk menemani perjalananmu di sela kesibukan.
+            </p>
+
+            <!-- Nilai Kajian -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div class="p-4 rounded-2xl bg-black/75 border border-[#3E0000]">
+                <h3 class="font-bold text-white text-base mb-1 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#F80000]"></span>
+                  Bahasa Membumi
+                </h3>
+                <p class="text-sm text-[#F5F0EB]/75">Penyampaian santai, relevan dengan problematika karier, keluarga, dan kesehatan mental pemuda.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/75 border border-[#3E0000]">
+                <h3 class="font-bold text-white text-base mb-1 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#F80000]"></span>
+                  Sanad & Dalil Jelas
+                </h3>
+                <p class="text-sm text-[#F5F0EB]/75">Tetap berpegang teguh pada Al-Qur'an, Sunnah, dan adab para ulama dengan pendekatan kasih sayang.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profil Singkat Pengisi Kajian -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="p-6 rounded-2xl bg-black/85 border border-[#3E0000] flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+              <img src="https://placehold.co/160x160/3E0000/F5F0EB?text=Ust.+Hanan" alt="Foto Profil Ustadz Hanan Al-Faruq" class="w-20 h-20 rounded-2xl object-cover border-2 border-[#F80000] shrink-0" onerror="this.style.display='none'">
+              <div>
+                <span class="text-xs font-semibold text-[#F80000] uppercase tracking-wider">Pembina & Pengisi Utama</span>
+                <h3 class="text-xl font-bold text-white mt-0.5">Ustadz Hanan Al-Faruq, Lc.</h3>
+                <p class="text-sm text-[#F5F0EB]/80 mt-1.5 leading-relaxed">
+                  Aktif membina komunitas pemuda hijrah dan dialog lintas keresahan generasi Z & Milenial. Fokus pada tema tazkiyatun nafs dan fiqih keseharian.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-black/85 border border-[#3E0000] flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+              <img src="https://placehold.co/160x160/3E0000/F5F0EB?text=Ust.+Rafka" alt="Foto Profil Ustadz Rafka Pratama" class="w-20 h-20 rounded-2xl object-cover border-2 border-[#F80000] shrink-0" onerror="this.style.display='none'">
+              <div>
+                <span class="text-xs font-semibold text-[#F80000] uppercase tracking-wider">Pengisi Sesi Tanya Jawab & Short</span>
+                <h3 class="text-xl font-bold text-white mt-0.5">Ustadz Rafka Pratama, M.Ag.</h3>
+                <p class="text-sm text-[#F5F0EB]/80 mt-1.5 leading-relaxed">
+                  Dikenal lewat seri video pendek 60 detik yang menjawab pertanyaan-pertanyaan sensitif anak muda dengan dalil ringkas dan menyejukkan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. KATALOG CERAMAH & SHORT VIDEO INTERAKTIF ==================== -->
+    <section id="katalog" class="py-16 sm:py-24 surface-black">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header Katalog -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#F80000] mb-2">Pustaka Digital</span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-white">Katalog Ceramah & Short Video</h2>
+            <p class="text-sm sm:text-base text-[#F5F0EB]/80 mt-2 max-w-2xl">
+              Pilih tontonan yang paling sesuai dengan kondisi hatimu hari ini. Simpan ke daftar pilihan untuk ditonton nanti atau ajukan undangan kajian komunitas via WhatsApp.
+            </p>
+          </div>
+
+          <div class="text-sm text-[#F5F0EB]/75 bg-[#3E0000]/60 px-4 py-2.5 rounded-xl border border-[#3E0000] self-start md:self-auto">
+            Menampilkan <strong id="resultCounter" class="text-white">0</strong> materi kajian
+          </div>
+        </div>
+
+        <!-- Bar Kontrol: Filter Kategori & Pencarian Real-time -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-[#3E0000]/45 border border-[#3E0000] mb-8 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- Tombol Filter Kategori -->
+            <div id="categoryFilterGroup" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Kategori Kajian">
+              <button type="button" data-category="Semua" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] bg-[#F80000] text-white shadow cursor-pointer">Semua</button>
+              <button type="button" data-category="Ceramah Panjang" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] bg-black/70 text-[#F5F0EB] hover:bg-[#3E0000] border border-white/10 cursor-pointer">Ceramah Panjang</button>
+              <button type="button" data-category="Short Video" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] bg-black/70 text-[#F5F0EB] hover:bg-[#3E0000] border border-white/10 cursor-pointer">Short Video</button>
+              <button type="button" data-category="Kajian Hijrah" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] bg-black/70 text-[#F5F0EB] hover:bg-[#3E0000] border border-white/10 cursor-pointer">Kajian Hijrah</button>
+              <button type="button" data-category="Tanya Jawab" class="category-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] bg-black/70 text-[#F5F0EB] hover:bg-[#3E0000] border border-white/10 cursor-pointer">Tanya Jawab</button>
+            </div>
+
+            <!-- Input Pencarian Real-time -->
+            <div class="relative w-full lg:w-80">
+              <label for="searchInput" class="sr-only">Cari judul ceramah, tema, atau pemateri</label>
+              <input
+                type="search"
+                id="searchInput"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="Cari judul, tema, atau ustadz..."
+                class="w-full min-h-[46px] pl-11 pr-4 py-2.5 rounded-xl bg-black text-white placeholder-[#F5F0EB]/50 border border-[#F5F0EB]/20 focus:border-[#F80000] focus:outline-none text-sm"
+              >
+              <svg class="w-5 h-5 text-[#F5F0EB]/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Katalog (Dirender aman melalui DOM API & textContent) -->
+        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- State Kosong Pencarian -->
+        <div id="emptyStateBox" class="hidden text-center py-14 px-6 rounded-2xl bg-[#3E0000]/30 border border-[#3E0000] mt-6">
+          <p class="text-lg font-bold text-white mb-2">Materi yang kamu cari belum ditemukan</p>
+          <p id="emptyStateQueryText" class="text-sm text-[#F5F0EB]/75 mb-5"></p>
+          <button type="button" id="resetFilterBtn" class="px-5 py-3 rounded-xl accent-crimson text-sm font-semibold min-h-[44px] cursor-pointer">Reset Pencarian & Filter</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#000000] border-t border-[#3E0000] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <p class="text-lg font-bold text-white">Pemuda <span class="text-[#F80000]">Tersesat</span></p>
+        <p class="text-xs sm:text-sm text-[#F5F0EB]/70 mt-1">Katalog Ceramah Islam, Short Video & Ruang Pulang Generasi Muda.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-[#F5F0EB]/80">
+        <a href="#beranda" class="hover:text-white py-2 px-2">Beranda</a>
+        <a href="#tentang" class="hover:text-white py-2 px-2">Tentang</a>
+        <a href="#katalog" class="hover:text-white py-2 px-2">Katalog</a>
+        <button type="button" id="footerOpenDrawerBtn" class="text-[#F80000] hover:underline font-semibold py-2 px-2 cursor-pointer">Request Kajian via WhatsApp</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL & SIMULASI PEMUTAR KAJIAN ==================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-2xl rounded-3xl bg-[#160000] border border-[#F80000]/50 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between px-6 py-4 bg-[#3E0000] border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span id="modalBadge" class="px-3 py-1 rounded-full bg-[#F80000] text-white text-xs font-bold"></span>
+          <span id="modalDuration" class="text-xs text-[#F5F0EB]/90 font-medium"></span>
+        </div>
+        <button type="button" id="closeModalBtn" class="w-11 h-11 rounded-xl bg-black/50 hover:bg-[#F80000] text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup Modal Detail">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Isi Modal -->
+      <div class="p-6 overflow-y-auto space-y-5">
+        <!-- Simulasi Pemutar Audio/Video Interaktif -->
+        <div class="rounded-2xl bg-black border border-[#3E0000] p-5">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3">
+              <button type="button" id="togglePlaySimBtn" class="w-12 h-12 rounded-full bg-[#F80000] hover:bg-[#D40000] text-white flex items-center justify-center shrink-0 cursor-pointer" aria-label="Putar atau Jeda Simulasi Kajian">
+                <svg id="playSimIcon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </button>
+              <div>
+                <p id="playerStatusText" class="text-xs font-semibold uppercase tracking-wider text-[#F80000]">Pratinjau Kajian Siap Diputar</p>
+                <p id="modalSpeaker" class="text-sm font-bold text-white mt-0.5"></p>
+              </div>
+            </div>
+
+            <!-- Equalizer Visual -->
+            <div id="equalizerBars" class="hidden items-end gap-1 h-7" aria-hidden="true">
+              <span class="eq-bar w-1.5 bg-[#F80000] rounded-full"></span>
+              <span class="eq-bar w-1.5 bg-[#F80000] rounded-full"></span>
+              <span class="eq-bar w-1.5 bg-[#F80000] rounded-full"></span>
+              <span class="eq-bar w-1.5 bg-[#F80000] rounded-full"></span>
+              <span class="eq-bar w-1.5 bg-[#F80000] rounded-full"></span>
+            </div>
+          </div>
+
+          <!-- Progress Bar Simulasi -->
+          <div class="w-full h-2 rounded-full bg-[#3E0000] overflow-hidden">
+            <div id="simProgressFill" class="h-full bg-[#F80000] w-1/4 transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <div>
+          <span id="modalCategoryText" class="text-xs font-bold uppercase tracking-wider text-[#F80000]"></span>
+          <h3 id="modalTitle" class="font-serif-display text-2xl font-bold text-white mt-1"></h3>
+          <p id="modalSummary" class="text-sm sm:text-base text-[#F5F0EB]/85 leading-relaxed mt-3"></p>
+        </div>
+
+        <!-- Poin-Poin Intisari Kajian -->
+        <div class="p-4 rounded-2xl bg-[#3E0000]/40 border border-[#3E0000]">
+          <h4 class="text-sm font-bold text-white mb-2.5">Intisari & Poin Renungan:</h4>
+          <ul id="modalTakeawaysList" class="space-y-2 text-sm text-[#F5F0EB]/90 list-disc pl-5"></ul>
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-6 py-4 bg-black border-t border-[#3E0000] flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+        <button type="button" id="modalSaveBtn" class="px-5 py-3 rounded-xl bg-[#3E0000] hover:bg-[#520000] text-white text-sm font-semibold min-h-[44px] cursor-pointer">
+          + Simpan ke Daftar Pilihan
+        </button>
+        <button type="button" id="modalDirectRequestBtn" class="px-5 py-3 rounded-xl accent-crimson text-sm font-bold min-h-[44px] cursor-pointer">
+          Pesan / Request Topik Ini via WA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. DRAWER PANEL DAFTAR PILIHAN & CHECKOUT WHATSAPP ==================== -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs" aria-hidden="true"></div>
+  <aside id="selectionDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#0D0000] border-l border-[#3E0000] shadow-2xl drawer-panel drawer-closed flex flex-col" aria-label="Daftar Pilihan Kajian dan Checkout WhatsApp">
+    <!-- Header Drawer -->
+    <div class="px-6 py-5 bg-[#3E0000] border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-white">Daftar Pilihan & Request</h2>
+        <p class="text-xs text-[#F5F0EB]/80">Simpan tontonan atau kirim request ke tim kajian</p>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="w-11 h-11 rounded-xl bg-black/50 hover:bg-[#F80000] text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup Panel Daftar Pilihan">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Konten Scrollable Drawer -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- Daftar Item Tersimpan -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#F5F0EB]">Kajian Terpilih (<span id="drawerItemCount">0</span>)</h3>
+          <button type="button" id="clearAllSelectedBtn" class="text-xs text-[#F80000] hover:underline font-semibold py-1 px-2 cursor-pointer">Hapus Semua</button>
+        </div>
+
+        <div id="selectedItemsList" class="space-y-2.5"></div>
+        <p id="emptySelectedHint" class="text-xs text-[#F5F0EB]/65 bg-black/60 border border-[#3E0000] rounded-xl p-4">
+          Belum ada kajian yang dipilih. Kamu tetap bisa langsung mengirim pertanyaan pribadi atau request undangan kajian di formulir bawah ini.
+        </p>
+      </div>
+
+      <!-- Form Data Pemesan / Penanya -->
+      <form id="whatsappCheckoutForm" class="space-y-4 pt-4 border-t border-[#3E0000]" novalidate>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white">Data Viewer / Pengundang</h3>
+
+        <div>
+          <label for="viewerName" class="block text-xs font-semibold text-[#F5F0EB] mb-1.5">Nama Lengkap / Panggilan *</label>
+          <input type="text" id="viewerName" maxlength="60" required placeholder="Contoh: Ahmad Fauzan" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-black text-white placeholder-[#F5F0EB]/45 border border-[#F5F0EB]/20 focus:border-[#F80000] focus:outline-none text-sm">
+        </div>
+
+        <div>
+          <label for="viewerCity" class="block text-xs font-semibold text-[#F5F0EB] mb-1.5">Domisili / Komunitas *</label>
+          <input type="text" id="viewerCity" maxlength="60" required placeholder="Contoh: Bandung / Masjid Kampus" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-black text-white placeholder-[#F5F0EB]/45 border border-[#F5F0EB]/20 focus:border-[#F80000] focus:outline-none text-sm">
+        </div>
+
+        <div>
+          <label for="viewerNotes" class="block text-xs font-semibold text-[#F5F0EB] mb-1.5">Pertanyaan Kajian / Catatan Request</label>
+          <textarea id="viewerNotes" rows="3" maxlength="300" placeholder="Tuliskan pertanyaan untuk ustadz atau rencana jadwal undangan kajian..." class="w-full px-4 py-2.5 rounded-xl bg-black text-white placeholder-[#F5F0EB]/45 border border-[#F5F0EB]/20 focus:border-[#F80000] focus:outline-none text-sm"></textarea>
+        </div>
+
+        <button type="submit" class="w-full min-h-[50px] px-5 py-3.5 rounded-2xl accent-crimson font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-[#F80000]/25 transition-all cursor-pointer">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Kirim / Checkout via WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ==================== NOTIFIKASI TOAST IN-PAGE ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none" aria-live="polite"></div>
+
+  <!-- ==================== JAVASCRIPT MODULAR & ANTI-XSS ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Nomor WhatsApp Admin Resmi (Format Internasional Tanpa +)
+      const ADMIN_WHATSAPP_NUMBER = '6281234567890';
+
+      // Dataset Katalog Ceramah & Short Video
+      const CATALOG_DATA = [
+        {
+          id: 'KTJ-001',
+          type: 'Full Ceramah',
+          category: 'Ceramah Panjang',
+          duration: '48:15',
+          speaker: 'Ustadz Hanan Al-Faruq, Lc.',
+          title: 'Ketika Doa Terasa Lama Dijawab, Apakah Allah Sedang Menjauh?',
+          summary: 'Renungan mendalam tentang hikmah di balik penundaan doa, cara membersihkan prasangka buruk, dan menjaga ketenangan hati saat berada di titik terendah.',
+          takeaways: [
+            'Penundaan bukan penolakan, melainkan persiapan wadah hati agar mampu menampung nikmat.',
+            'Perbaiki kualitas sujud dan istighfar sebelum menuntut percepatan hajat.',
+            'Hati yang tenang saat menunggu adalah tanda diterimanya penghambaan.'
+          ]
+        },
+        {
+          id: 'KTJ-002',
+          type: 'Short Video',
+          category: 'Short Video',
+          duration: '01:15',
+          speaker: 'Ustadz Rafka Pratama, M.Ag.',
+          title: 'Sholat Masih Bolong-Bolong, Pantaskah Aku Berdoa Minta Surga?',
+          summary: 'Jawaban singkat nan menenangkan untuk pemuda yang sering merasa munafik saat ingin kembali mendekat ke masjid setelah lama lalai.',
+          takeaways: [
+            'Justru karena belum sempurna, kita sangat membutuhkan sholat dan doa.',
+            'Jangan tunggu suci untuk sholat; sholatlah agar Allah menyucikan hatimu.',
+            'Mulai perbaiki satu waktu sholat hari ini secara konsisten.'
+          ]
+        },
+        {
+          id: 'KTJ-003',
+          type: 'Full Ceramah',
+          category: 'Kajian Hijrah',
+          duration: '54:30',
+          speaker: 'Ustadz Hanan Al-Faruq, Lc.',
+          title: 'Hijrah Sendirian di Lingkungan yang Tidak Mendukung',
+          summary: 'Panduan praktis bertahan di jalan kebaikan tanpa harus memutus silaturahmi atau merasa lebih suci dari teman-teman lama.',
+          takeaways: [
+            'Jaga akhlak lembut kepada teman lama; dakwah terbaik adalah keteladanan sikap.',
+            'Cari satu komunitas kajian terdekat sebagai jangkar penguat iman.',
+            'Pahami bahwa kesepian di jalan ketaatan adalah fase sementara menuju pertemuan dengan orang shalih.'
+          ]
+        },
+        {
+          id: 'KTJ-004',
+          type: 'Short Video',
+          category: 'Tanya Jawab',
+          duration: '01:45',
+          speaker: 'Ustadz Rafka Pratama, M.Ag.',
+          title: 'Overthinking Masa Depan & Takut Gagal dalam Karier',
+          summary: 'Mengurai kecemasan generasi muda tentang rezeki, standar sukses media sosial, dan makna tawakal yang sesungguhnya.',
+          takeaways: [
+            'Tugas manusia adalah ikhtiar maksimal, sedangkan hasil adalah wilayah mutlak Allah.',
+            'Rezeki tidak pernah tertukar alamat, hanya waktunya yang diatur dengan presisi.',
+            'Kurangi membandingkan garis start kita dengan garis finis orang lain.'
+          ]
+        },
+        {
+          id: 'KTJ-005',
+          type: 'Full Ceramah',
+          category: 'Tanya Jawab',
+          duration: '41:10',
+          speaker: 'Ustadz Hanan Al-Faruq, Lc.',
+          title: 'Berdamai dengan Luka Masa Lalu & Taubat Nasuha',
+          summary: 'Sesi tanya jawab interaktif seputar rasa bersalah yang menghantui masa lalu dan syarat diterimanya taubat dalam syariat.',
+          takeaways: [
+            'Rahmat Allah jauh lebih luas daripada dosa sebesar langit dan bumi.',
+            'Rasa menyesal yang mendorong perbaikan diri adalah bukti hidupnya hati.',
+            'Tutup lembaran lama dengan memperbanyak amal jariyah dan bakti orang tua.'
+          ]
+        },
+        {
+          id: 'KTJ-006',
+          type: 'Short Video',
+          category: 'Short Video',
+          duration: '00:58',
+          speaker: 'Ustadz Rafka Pratama, M.Ag.',
+          title: '3 Tanda Hati Mulai Lelah Mengejar Dunia',
+          summary: 'Pengingat cepat 58 detik untuk berhenti sejenak dari hiruk-pikuk rutinitas dan mengecek arah kompas kehidupan.',
+          takeaways: [
+            'Harta bertambah namun rasa syukur dan tidur nyenyak justru berkurang.',
+            'Mudah tersinggung oleh hal sepele karena hati jauh dari dzikir.',
+            'Obat paling mujarab adalah duduk hening membaca Al-Qur’an beserta terjemahannya.'
+          ]
+        }
+      ];
+
+      // State Aplikasi
+      const state = {
+        selectedCategory: 'Semua',
+        searchQuery: '',
+        savedIds: ['KTJ-001'],
+        activeModalItem: null,
+        isSimPlaying: false,
+        simInterval: null,
+        simProgress: 25
+      };
+
+      // Referensi Elemen DOM
+      const catalogGrid = document.getElementById('catalogGrid');
+      const resultCounter = document.getElementById('resultCounter');
+      const emptyStateBox = document.getElementById('emptyStateBox');
+      const emptyStateQueryText = document.getElementById('emptyStateQueryText');
+      const searchInput = document.getElementById('searchInput');
+      const categoryButtons = document.querySelectorAll('.category-btn');
+      const resetFilterBtn = document.getElementById('resetFilterBtn');
+
+      const cartCountBadge = document.getElementById('cartCountBadge');
+      const drawerItemCount = document.getElementById('drawerItemCount');
+      const selectedItemsList = document.getElementById('selectedItemsList');
+      const emptySelectedHint = document.getElementById('emptySelectedHint');
+      const selectionDrawer = document.getElementById('selectionDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+      const detailModal = document.getElementById('detailModal');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalDuration = document.getElementById('modalDuration');
+      const modalSpeaker = document.getElementById('modalSpeaker');
+      const modalCategoryText = document.getElementById('modalCategoryText');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSummary = document.getElementById('modalSummary');
+      const modalTakeawaysList = document.getElementById('modalTakeawaysList');
+      const modalSaveBtn = document.getElementById('modalSaveBtn');
+      const modalDirectRequestBtn = document.getElementById('modalDirectRequestBtn');
+
+      const togglePlaySimBtn = document.getElementById('togglePlaySimBtn');
+      const playerStatusText = document.getElementById('playerStatusText');
+      const equalizerBars = document.getElementById('equalizerBars');
+      const simProgressFill = document.getElementById('simProgressFill');
+
+      // Sanitasi String Input (Menghapus karakter kontrol berbahaya & membatasi panjang)
+      function sanitizeInput(rawValue, maxLength) {
+        if (typeof rawValue !== 'string') return '';
+        return rawValue
+          .replace(/[\u0000-\u001F\u007F<>]/g, '')
+          .trim()
+          .slice(0, maxLength || 100);
+      }
+
+      // Notifikasi Toast Aman (Menggunakan textContent, tanpa innerHTML)
+      function showToast(message, variant) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl shadow-2xl border text-sm font-medium transition-all duration-300';
+
+        if (variant === 'error') {
+          toast.classList.add('bg-[#3E0000]', 'border-[#F80000]', 'text-white');
+        } else {
+          toast.classList.add('bg-[#140000]', 'border-[#F80000]/70', 'text-[#F5F0EB]');
+        }
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = message;
+
+        const badgeDot = document.createElement('span');
+        badgeDot.className = 'w-2.5 h-2.5 rounded-full bg-[#F80000] shrink-0';
+
+        toast.appendChild(badgeDot);
+        toast.appendChild(textSpan);
+        container.appendChild(toast);
+
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(function () {
+            if (toast.parentNode) {
+              toast.parentNode.removeChild(toast);
+            }
+          }, 300);
+        }, 3200);
+      }
+
+      // Render Kartu Katalog Secara Aman dengan DOM API & textContent
+      function renderCatalog() {
+        while (catalogGrid.firstChild) {
+          catalogGrid.removeChild(catalogGrid.firstChild);
+        }
+
+        const queryLower = state.searchQuery.toLowerCase();
+
+        const filteredItems = CATALOG_DATA.filter(function (item) {
+          const matchCategory = state.selectedCategory === 'Semua' || item.category === state.selectedCategory;
+          const matchQuery =
+            !queryLower ||
+            item.title.toLowerCase().includes(queryLower) ||
+            item.speaker.toLowerCase().includes(queryLower) ||
+            item.summary.toLowerCase().includes(queryLower) ||
+            item.category.toLowerCase().includes(queryLower);
+
+          return matchCategory && matchQuery;
+        });
+
+        resultCounter.textContent = String(filteredItems.length);
+
+        if (filteredItems.length === 0) {
+          emptyStateBox.classList.remove('hidden');
+          emptyStateQueryText.textContent = state.searchQuery
+            ? 'Tidak ada hasil untuk kata kunci "' + state.searchQuery + '" pada kategori ' + state.selectedCategory + '.'
+            : 'Belum ada materi pada kategori ' + state.selectedCategory + '.';
+          return;
+        }
+
+        emptyStateBox.classList.add('hidden');
+
+        filteredItems.forEach(function (item) {
+          const isSaved = state.savedIds.includes(item.id);
+
+          const card = document.createElement('article');
+          card.className = 'rounded-2xl surface-maroon-card p-6 flex flex-col justify-between transition-all duration-300 shadow-lg';
+
+          // Bagian Atas Kartu
+          const topSection = document.createElement('div');
+
+          // Baris Badge Tipe & Durasi
+          const metaRow = document.createElement('div');
+          metaRow.className = 'flex items-center justify-between gap-2 mb-4';
+
+          const typeBadge = document.createElement('span');
+          typeBadge.className = item.type === 'Short Video'
+            ? 'px-3 py-1 rounded-full bg-[#F80000] text-white text-xs font-bold tracking-wide'
+            : 'px-3 py-1 rounded-full bg-black/80 text-[#F5F0EB] border border-[#F80000]/50 text-xs font-semibold';
+          typeBadge.textContent = item.type;
+
+          const durationTag = document.createElement('span');
+          durationTag.className = 'text-xs font-medium text-[#F5F0EB]/75 bg-black/50 px-2.5 py-1 rounded-lg';
+          durationTag.textContent = 'Durasi ' + item.duration;
+
+          metaRow.appendChild(typeBadge);
+          metaRow.appendChild(durationTag);
+
+          // Pemateri
+          const speakerEl = document.createElement('p');
+          speakerEl.className = 'text-xs font-semibold text-[#F80000] mb-1.5';
+          speakerEl.textContent = item.speaker;
+
+          // Judul Kajian
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'font-serif-display text-xl font-bold text-white leading-snug mb-3';
+          titleEl.textContent = item.title;
+
+          // Ringkasan Singkat
+          const summaryEl = document.createElement('p');
+          summaryEl.className = 'text-sm text-[#F5F0EB]/80 leading-relaxed mb-6';
+          summaryEl.textContent = item.summary;
+
+          topSection.appendChild(metaRow);
+          topSection.appendChild(speakerEl);
+          topSection.appendChild(titleEl);
+          topSection.appendChild(summaryEl);
+
+          // Bagian Tombol Aksi Kartu
+          const actionRow = document.createElement('div');
+          actionRow.className = 'pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-2.5';
+
+          const previewBtn = document.createElement('button');
+          previewBtn.type = 'button';
+          previewBtn.className = 'flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-black hover:bg-black/80 text-white text-xs sm:text-sm font-semibold border border-[#F5F0EB]/20 transition-colors cursor-pointer';
+          previewBtn.textContent = 'Pratinjau / Detail';
+          previewBtn.addEventListener('click', function () {
+            openDetailModal(item);
+          });
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = isSaved
+            ? 'flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#3E0000] text-white text-xs sm:text-sm font-semibold border border-[#F80000] transition-colors cursor-pointer'
+            : 'flex-1 min-h-[44px] px-4 py-2.5 rounded-xl accent-crimson text-xs sm:text-sm font-semibold transition-colors cursor-pointer';
+          saveBtn.textContent = isSaved ? 'Tersimpan di Daftar' : '+ Simpan ke Daftar';
+          saveBtn.addEventListener('click', function () {
+            toggleSaveItem(item.id);
+          });
+
+          actionRow.appendChild(previewBtn);
+          actionRow.appendChild(saveBtn);
+
+          card.appendChild(topSection);
+          card.appendChild(actionRow);
+          catalogGrid.appendChild(card);
+        });
+      }
+
+      // Render Daftar Pilihan di Drawer
+      function renderSelectedDrawer() {
+        const count = state.savedIds.length;
+        cartCountBadge.textContent = String(count);
+        drawerItemCount.textContent = String(count);
+
+        while (selectedItemsList.firstChild) {
+          selectedItemsList.removeChild(selectedItemsList.firstChild);
+        }
+
+        if (count === 0) {
+          emptySelectedHint.classList.remove('hidden');
+          return;
+        }
+
+        emptySelectedHint.classList.add('hidden');
+
+        state.savedIds.forEach(function (id) {
+          const item = CATALOG_DATA.find(function (entry) {
+            return entry.id === id;
+          });
+          if (!item) return;
+
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-black border border-[#3E0000] flex items-start justify-between gap-3';
+
+          const infoBox = document.createElement('div');
+          infoBox.className = 'space-y-1';
+
+          const badge = document.createElement('span');
+          badge.className = 'inline-block text-[11px] font-bold text-[#F80000]';
+          badge.textContent = item.type + ' • ' + item.duration;
+
+          const title = document.createElement('p');
+          title.className = 'text-sm font-semibold text-white leading-snug';
+          title.textContent = item.title;
+
+          const speaker = document.createElement('p');
+          speaker.className = 'text-xs text-[#F5F0EB]/70';
+          speaker.textContent = item.speaker;
+
+          infoBox.appendChild(badge);
+          infoBox.appendChild(title);
+          infoBox.appendChild(speaker);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'min-w-[36px] min-h-[36px] rounded-lg bg-[#3E0000]/70 hover:bg-[#F80000] text-white text-xs font-bold flex items-center justify-center shrink-0 cursor-pointer';
+          removeBtn.setAttribute('aria-label', 'Hapus kajian dari daftar pilihan');
+          removeBtn.textContent = '×';
+          removeBtn.addEventListener('click', function () {
+            toggleSaveItem(item.id);
+          });
+
+          row.appendChild(infoBox);
+          row.appendChild(removeBtn);
+          selectedItemsList.appendChild(row);
+        });
+      }
+
+      // Tambah atau Hapus Item dari Daftar Pilihan
+      function toggleSaveItem(id) {
+        const idx = state.savedIds.indexOf(id);
+        const item = CATALOG_DATA.find(function (entry) {
+          return entry.id === id;
+        });
+
+        if (idx === -1) {
+          state.savedIds.push(id);
+          showToast('Ditambahkan ke Daftar Pilihan: ' + (item ? item.title : id), 'success');
+        } else {
+          state.savedIds.splice(idx, 1);
+          showToast('Dihapus dari Daftar Pilihan.', 'success');
+        }
+
+        renderCatalog();
+        renderSelectedDrawer();
+
+        if (state.activeModalItem && state.activeModalItem.id === id) {
+          updateModalSaveButton(id);
+        }
+      }
+
+      function updateModalSaveButton(id) {
+        const isSaved = state.savedIds.includes(id);
+        modalSaveBtn.textContent = isSaved ? 'Tersimpan di Daftar Pilihan' : '+ Simpan ke Daftar Pilihan';
+      }
+
+      // Buka & Tutup Modal Detail Kajian
+      function openDetailModal(item) {
+        state.activeModalItem = item;
+        stopSimulationPlayer();
+
+        modalBadge.textContent = item.type;
+        modalDuration.textContent = 'Durasi ' + item.duration;
+        modalSpeaker.textContent = item.speaker;
+        modalCategoryText.textContent = 'Kategori: ' + item.category;
+        modalTitle.textContent = item.title;
+        modalSummary.textContent = item.summary;
+
+        while (modalTakeawaysList.firstChild) {
+          modalTakeawaysList.removeChild(modalTakeawaysList.firstChild);
+        }
+
+        item.takeaways.forEach(function (point) {
+          const li = document.createElement('li');
+          li.textContent = point;
+          modalTakeawaysList.appendChild(li);
+        });
+
+        updateModalSaveButton(item.id);
+
+        detailModal.classList.remove('hidden');
+        detailModal.classList.add('flex');
+      }
+
+      function closeDetailModal() {
+        stopSimulationPlayer();
+        detailModal.classList.add('hidden');
+        detailModal.classList.remove('flex');
+        state.activeModalItem = null;
+      }
+
+      // Simulasi Pemutar Audio/Video di Dalam Modal
+      function stopSimulationPlayer() {
+        state.isSimPlaying = false;
+        if (state.simInterval) {
+          clearInterval(state.simInterval);
+          state.simInterval = null;
+        }
+        state.simProgress = 25;
+        simProgressFill.style.width = '25%';
+        playerStatusText.textContent = 'Pratinjau Kajian Siap Diputar';
+        equalizerBars.classList.add('hidden');
+        equalizerBars.classList.remove('flex');
+      }
+
+      togglePlaySimBtn.addEventListener('click', function () {
+        if (state.isSimPlaying) {
+          state.isSimPlaying = false;
+          clearInterval(state.simInterval);
+          playerStatusText.textContent = 'Pratinjau Dijeda';
+          equalizerBars.classList.add('hidden');
+          equalizerBars.classList.remove('flex');
+        } else {
+          state.isSimPlaying = true;
+          playerStatusText.textContent = 'Sedang Memutar Pratinjau Kajian...';
+          equalizerBars.classList.remove('hidden');
+          equalizerBars.classList.add('flex');
+
+          state.simInterval = setInterval(function () {
+            state.simProgress += 5;
+            if (state.simProgress > 100) {
+              state.simProgress = 15;
+            }
+            simProgressFill.style.width = state.simProgress + '%';
+          }, 700);
+        }
+      });
+
+      modalSaveBtn.addEventListener('click', function () {
+        if (state.activeModalItem) {
+          toggleSaveItem(state.activeModalItem.id);
+        }
+      });
+
+      modalDirectRequestBtn.addEventListener('click', function () {
+        if (state.activeModalItem) {
+          if (!state.savedIds.includes(state.activeModalItem.id)) {
+            state.savedIds.push(state.activeModalItem.id);
+            renderCatalog();
+            renderSelectedDrawer();
+          }
+          const notesInput = document.getElementById('viewerNotes');
+          notesInput.value = 'Assalamualaikum, saya tertarik membahas / mengundang kajian bertema: "' + state.activeModalItem.title + '".';
+          closeDetailModal();
+          openDrawer();
+        }
+      });
+
+      // Buka & Tutup Drawer Daftar Pilihan
+      function openDrawer() {
+        renderSelectedDrawer();
+        drawerBackdrop.classList.remove('hidden');
+        selectionDrawer.classList.remove('drawer-closed');
+        selectionDrawer.classList.add('drawer-open');
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.add('hidden');
+        selectionDrawer.classList.remove('drawer-open');
+        selectionDrawer.classList.add('drawer-closed');
+      }
+
+      // Event Listeners Navigasi & Kontrol
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('footerOpenDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      document.getElementById('heroRequestBtn').addEventListener('click', function () {
+        openDrawer();
+        document.getElementById('viewerName').focus();
+      });
+
+      document.getElementById('mobileQuickRequestBtn').addEventListener('click', function () {
+        document.getElementById('mobileNavMenu').classList.add('hidden');
+        openDrawer();
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
+      detailModal.addEventListener('click', function (e) {
+        if (e.target === detailModal) {
+          closeDetailModal();
+        }
+      });
+
+      // Tombol Sorotan di Hero Section
+      document.querySelectorAll('.featured-preview-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = CATALOG_DATA.find(function (entry) {
+            return entry.id === 'KTJ-001';
+          });
+          if (item) openDetailModal(item);
+        });
+      });
+
+      document.querySelectorAll('.featured-add-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!state.savedIds.includes('KTJ-001')) {
+            toggleSaveItem('KTJ-001');
+          } else {
+            openDrawer();
+          }
+        });
+      });
+
+      // Mobile Hamburger Menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavMenu = document.getElementById('mobileNavMenu');
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isHidden = mobileNavMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileNavMenu.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNavMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileNavMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Filter Kategori
+      categoryButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.selectedCategory = btn.getAttribute('data-category') || 'Semua';
+
+          categoryButtons.forEach(function (b) {
+            b.className = 'category-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] bg-black/70 text-[#F5F0EB] hover:bg-[#3E0000] border border-white/10 cursor-pointer';
+          });
+
+          btn.className = 'category-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] bg-[#F80000] text-white shadow cursor-pointer';
+          renderCatalog();
+        });
+      });
+
+      // Pencarian Real-time Aman
+      searchInput.addEventListener('input', function (e) {
+        state.searchQuery = sanitizeInput(e.target.value, 80);
+        renderCatalog();
+      });
+
+      resetFilterBtn.addEventListener('click', function () {
+        state.selectedCategory = 'Semua';
+        state.searchQuery = '';
+        searchInput.value = '';
+        categoryButtons.forEach(function (b, idx) {
+          if (idx === 0) {
+            b.className = 'category-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] bg-[#F80000] text-white shadow cursor-pointer';
+          } else {
+            b.className = 'category-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] bg-black/70 text-[#F5F0EB] hover:bg-[#3E0000] border border-white/10 cursor-pointer';
+          }
+        });
+        renderCatalog();
+      });
+
+      // Hapus Semua Pilihan
+      document.getElementById('clearAllSelectedBtn').addEventListener('click', function () {
+        state.savedIds = [];
+        renderCatalog();
+        renderSelectedDrawer();
+        showToast('Semua daftar pilihan telah dikosongkan.', 'success');
+      });
+
+      // Checkout / Kirim Request via WhatsApp (URL ter-encode aman)
+      document.getElementById('whatsappCheckoutForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const nameVal = sanitizeInput(document.getElementById('viewerName').value, 60);
+        const cityVal = sanitizeInput(document.getElementById('viewerCity').value, 60);
+        const notesVal = sanitizeInput(document.getElementById('viewerNotes').value, 300);
+
+        if (!nameVal || !cityVal) {
+          showToast('Mohon lengkapi Nama dan Domisili terlebih dahulu.', 'error');
+          return;
+        }
+
+        const selectedTitles = state.savedIds.map(function (id, index) {
+          const item = CATALOG_DATA.find(function (entry) {
+            return entry.id === id;
+          });
+          return item ? (index + 1) + '. [' + item.type + '] ' + item.title + ' (' + item.speaker + ')' : '';
+        }).filter(Boolean);
+
+        const messageLines = [
+          'Assalamualaikum Tim Pemuda Tersesat,',
+          '',
+          '*Data Viewer / Pengundang:*',
+          '• Nama: ' + nameVal,
+          '• Domisili/Komunitas: ' + cityVal,
+          '',
+          '*Daftar Kajian & Short Video Pilihan:*',
+          selectedTitles.length > 0 ? selectedTitles.join('\n') : '- (Request Pertanyaan / Kajian Baru)',
+          '',
+          '*Pertanyaan / Catatan:*',
+          notesVal || 'Mohon info jadwal kajian terbaru.'
+        ];
+
+        const encodedText = encodeURIComponent(messageLines.join('\n'));
+        const waUrl = 'https://wa.me/' + ADMIN_WHATSAPP_NUMBER + '?text=' + encodedText;
+
+        showToast('Mengarahkan ke WhatsApp Tim Pemuda Tersesat...', 'success');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // Inisialisasi Awal
+      renderCatalog();
+      renderSelectedDrawer();
+    })();
+  </script>
+</body>
+</html>
+```
